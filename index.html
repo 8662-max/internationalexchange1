@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global School Introduction Poster</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Gaegu (Handwriting) -->
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .font-handwriting {
+            font-family: 'Gaegu', cursive;
+        }
+        
+        .underline-input {
+            background: transparent;
+            border-bottom: 2px dashed #fdba74; /* orange-300 */
+            outline: none;
+            padding: 2px 8px;
+            color: #7c2d12; /* orange-900 */
+            transition: all 0.2s;
+            width: 100%;
+        }
+        
+        .underline-input:focus {
+            border-bottom-color: #f97316; /* orange-500 */
+        }
+
+        .underline-input::placeholder {
+            color: #fed7aa; /* orange-200 */
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background-color: white;
+                padding: 0;
+                margin: 0;
+            }
+            #poster-container {
+                box-shadow: none;
+                border: none;
+                width: 100%;
+                max-width: none;
+                transform: scale(0.98);
+                transform-origin: top center;
+            }
+        }
+
+        /* Polaroid Effect */
+        .polaroid-frame {
+            background: white;
+            padding: 12px 12px 48px 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #ffedd5;
+            transition: transform 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+        .polaroid-frame:hover {
+            transform: scale(1.05) rotate(0deg) !important;
+        }
+        .polaroid-img-container {
+            width: 100%;
+            height: 180px;
+            background-color: #fffaf5;
+            border: 1px solid #fff7ed;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body class="bg-orange-50/30 min-h-screen flex flex-col items-center p-4 md:p-8">
+
+    <!-- Action Bar -->
+    <div class="mb-6 flex gap-4 no-print">
+        <button onclick="window.print()" class="flex items-center gap-2 bg-orange-500 text-white px-8 py-3 rounded-full shadow-lg hover:bg-orange-600 transition-all font-bold">
+            <i data-lucide="download" size="20"></i>
+            Save Poster (PDF)
+        </button>
+    </div>
+
+    <!-- Poster Container -->
+    <div id="poster-container" class="w-full max-w-4xl bg-[#fffdfa] shadow-xl relative overflow-hidden min-h-[1100px] border-[12px] border-white rounded-xl">
+        
+        <!-- International Accents -->
+        <div class="absolute top-6 left-8 text-orange-200/40 rotate-12"><i data-lucide="globe" style="width: 64px; height: 64px;"></i></div>
+        <div class="absolute top-10 right-10 bg-amber-200/40 w-28 h-8 rotate-[15deg] shadow-sm"></div>
+        <div class="absolute bottom-10 right-8 text-orange-200/40 -rotate-12"><i data-lucide="languages" style="width: 48px; height: 48px;"></i></div>
+
+        <!-- Header -->
+        <div class="pt-20 px-12 pb-10 text-center mx-12">
+            <div class="flex items-center justify-center gap-4 mb-2 text-orange-400">
+                <div class="h-[2px] w-12 bg-orange-200"></div>
+                <span class="uppercase tracking-[0.3em] text-xs font-bold">Connecting the World</span>
+                <div class="h-[2px] w-12 bg-orange-200"></div>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-black text-orange-900 tracking-tight flex flex-col items-center gap-2">
+                <span class="flex items-center gap-3">
+                    <i data-lucide="users" class="text-orange-500"></i>
+                    Our Global Community
+                </span>
+                <span class="text-2xl font-medium text-orange-800/70 mt-2">School & Neighborhood Introduction</span>
+            </h1>
+        </div>
+
+        <div class="px-8 md:px-16 pb-16 space-y-16 relative">
+            
+            <!-- Section 1: Intro & Location -->
+            <div class="flex flex-col md:flex-row gap-10 items-start">
+                <div class="flex-1 space-y-8">
+                    <div class="bg-amber-50/50 p-8 rounded-3xl border border-amber-100 shadow-sm">
+                        <p class="text-xl leading-relaxed text-gray-700">
+                            Hello! We are students from <span class="font-bold text-orange-800 underline decoration-orange-300 decoration-wavy">Deogweon Middle School</span> in Busan, Korea.
+                        </p>
+                        <div class="mt-6 flex flex-wrap items-baseline gap-2">
+                            <span class="text-xl font-medium text-gray-800">Our school is located in</span>
+                            <div class="flex-1 min-w-[200px]">
+                                <input type="text" class="underline-input" placeholder="(Describe your neighborhood area)">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- What to Eat -->
+                    <div class="space-y-4">
+                        <h2 class="text-2xl font-bold text-orange-600 flex items-center gap-2 ml-2">
+                            <i data-lucide="utensils" size="24" class="text-orange-400"></i>
+                            What to eat & enjoy
+                        </h2>
+                        <div class="bg-white/60 p-8 rounded-3xl border border-orange-100 space-y-6">
+                            <div class="flex flex-wrap items-baseline gap-2">
+                                <span class="text-lg text-gray-700">Near our school, there are</span>
+                                <div class="flex-1 min-w-[250px]">
+                                    <input type="text" class="underline-input" placeholder="(e.g. local markets, cozy cafés...)">
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap items-baseline gap-2">
+                                <span class="text-lg text-gray-700">We love</span>
+                                <div class="flex-1 min-w-[250px]">
+                                    <input type="text" class="underline-input" placeholder="(e.g. enjoying local street food)">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Polaroids Right Side -->
+                <div class="flex flex-col gap-8 items-center pt-4">
+                    <div class="polaroid-frame rotate-3" onclick="triggerUpload('img1')">
+                        <div class="polaroid-img-container" id="container-img1">
+                            <i data-lucide="camera" class="text-orange-200 opacity-60" style="width: 32px; height: 32px;"></i>
+                        </div>
+                        <div class="absolute bottom-3 left-0 right-0 text-center font-handwriting text-orange-800/60 text-sm">Campus Life</div>
+                        <input type="file" id="img1" class="hidden" accept="image/*" onchange="handleImage(this, 'img1')">
+                    </div>
+                    <div class="polaroid-frame -rotate-2" onclick="triggerUpload('img2')">
+                        <div class="polaroid-img-container" id="container-img2">
+                            <i data-lucide="camera" class="text-orange-200 opacity-60" style="width: 32px; height: 32px;"></i>
+                        </div>
+                        <div class="absolute bottom-3 left-0 right-0 text-center font-handwriting text-orange-800/60 text-sm">Local Flavor</div>
+                        <input type="file" id="img2" class="hidden" accept="image/*" onchange="handleImage(this, 'img2')">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Special & Visit -->
+            <div class="flex flex-col md:flex-row-reverse gap-10 items-start">
+                <div class="flex-1 space-y-8">
+                    <h2 class="text-2xl font-bold text-orange-600 flex items-center gap-2 mr-2 justify-end">
+                        <i data-lucide="map-pin" size="24" class="text-orange-400"></i>
+                        Where to Visit
+                    </h2>
+                    <div class="bg-amber-50/50 p-8 rounded-3xl border border-amber-100 text-right">
+                        <div class="flex flex-wrap items-baseline justify-end gap-2">
+                            <span class="text-xl text-gray-800">It is</span>
+                            <div class="w-full md:w-4/5">
+                                <input type="text" class="underline-input text-right" placeholder="(e.g. the friendly people / historic sites)">
+                            </div>
+                            <span class="text-xl text-gray-800">that makes our school special.</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/60 p-8 rounded-3xl border border-orange-100 space-y-6">
+                        <div class="flex flex-wrap items-baseline gap-2">
+                            <span class="text-lg font-medium text-gray-700">After school, students usually</span>
+                            <div class="w-full">
+                                <input type="text" class="underline-input" placeholder="(e.g. explore local landmarks together...)">
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-baseline gap-2 mt-4">
+                            <span class="text-lg font-medium text-gray-700">Our favorite spot is</span>
+                            <div class="flex-1 min-w-[200px]">
+                                <input type="text" class="underline-input" placeholder="(e.g. the lively town square)">
+                            </div>
+                            <span class="text-lg text-gray-700">because it's so lively.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Polaroids Left Side -->
+                <div class="flex flex-col gap-8 items-center pt-4">
+                    <div class="polaroid-frame -rotate-3" onclick="triggerUpload('img3')">
+                        <div class="polaroid-img-container" id="container-img3">
+                            <i data-lucide="camera" class="text-orange-200 opacity-60" style="width: 32px; height: 32px;"></i>
+                        </div>
+                        <div class="absolute bottom-3 left-0 right-0 text-center font-handwriting text-orange-800/60 text-sm">Best View</div>
+                        <input type="file" id="img3" class="hidden" accept="image/*" onchange="handleImage(this, 'img3')">
+                    </div>
+                    <div class="polaroid-frame rotate-2" onclick="triggerUpload('img4')">
+                        <div class="polaroid-img-container" id="container-img4">
+                            <i data-lucide="camera" class="text-orange-200 opacity-60" style="width: 32px; height: 32px;"></i>
+                        </div>
+                        <div class="absolute bottom-3 left-0 right-0 text-center font-handwriting text-orange-800/60 text-sm">Our Community</div>
+                        <input type="file" id="img4" class="hidden" accept="image/*" onchange="handleImage(this, 'img4')">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Global Footer Message -->
+            <div class="pt-16 text-center">
+                <div class="inline-block relative">
+                    <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-orange-400">
+                        <i data-lucide="send" class="-rotate-12" style="width: 32px; height: 32px;"></i>
+                    </div>
+                    <p class="text-2xl font-handwriting text-orange-900 bg-amber-100/40 px-12 py-6 rounded-3xl border-2 border-dotted border-orange-300 shadow-inner">
+                        We are excited to learn all about your wonderful school and culture, too!
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Decorative Bottom Elements -->
+        <div class="absolute bottom-0 left-0 w-full h-3 bg-gradient-to-r from-amber-300 via-orange-400 to-amber-300 no-print"></div>
+        <div class="absolute bottom-8 left-12 text-orange-200/60 no-print flex gap-4">
+            <i data-lucide="heart" fill="currentColor"></i>
+            <i data-lucide="heart" fill="currentColor" style="opacity: 0.5;"></i>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Trigger file input click
+        function triggerUpload(id) {
+            document.getElementById(id).click();
+        }
+
+        // Handle image upload and preview
+        function handleImage(input, containerId) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const container = document.getElementById('container-' + containerId);
+                    container.innerHTML = `<img src="${e.target.result}" class="w-full h-full object-cover">`;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+</body>
+</html>
